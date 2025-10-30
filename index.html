@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market-Pro - Vendez et Achetez Facilement</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Market-Pro</div>
+            <div class="nav-links">
+                <a href="#" class="active">Accueil</a>
+                <a href="#">Produits</a>
+                <a href="#">Catégories</a>
+                <a href="#">À propos</a>
+            </div>
+            <div class="user-actions">
+                <div class="currency-selector">
+                    <span>Devise:</span>
+                    <select id="currencySelect">
+                        <option value="EUR">EUR €</option>
+                        <option value="USD">USD $</option>
+                        <option value="GBP">GBP £</option>
+                        <option value="JPY">JPY ¥</option>
+                        <option value="CAD">CAD $</option>
+                        <option value="AUD">AUD $</option>
+                        <option value="CHF">CHF</option>
+                        <option value="CNY">CNY ¥</option>
+                        <option value="XOF">XOF CFA</option>
+                        <option value="MAD">MAD</option>
+                    </select>
+                </div>
+                <button id="loginBtn" class="btn-primary">Se connecter</button>
+                <button id="registerBtn" class="btn-primary">S'inscrire</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Vendez et Achetez Facilement sur Market-Pro</h1>
+            <p>La plateforme idéale pour vendre vos produits en toute simplicité. Ajoutez plusieurs photos, vidéos, détaillez votre annonce et contactez les acheteurs.</p>
+            <button id="addProductBtn" class="btn-success">Ajouter une publication</button>
+        </section>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="Rechercher un produit...">
+            <button id="searchButton" class="search-button">Rechercher</button>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories" id="categoriesContainer">
+            <!-- Les catégories seront générées dynamiquement -->
+        </div>
+
+        <!-- Products Grid -->
+        <section>
+            <h2>Produits récents</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Les produits seront chargés depuis la base de données -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Market-Pro</h3>
+                <p>La plateforme de vente en ligne simple et efficace pour tous vos besoins.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#">Produits</a></li>
+                    <li><a href="#">Catégories</a></li>
+                    <li><a href="#">À propos</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li>Email: lazainaandrianasolonirina14472@gmail.com</li>
+                    <li>Téléphone: 038 14 472 19</li>
+                    <li>Adresse: 123 Rue de Commerce, Paris</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>Market-pro</p>
+            <p><em>lazaina</em></p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Connexion</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-primary">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Inscription</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nom complet</label>
+                    <input type="text" id="registerName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Téléphone</label>
+                    <input type="tel" id="registerPhone" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-primary">S'inscrire</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Ajouter une publication</h2>
+            <form id="addProductForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="productTitle">Titre</label>
+                    <input type="text" id="productTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Catégorie</label>
+                    <select id="productCategory" class="form-control" required>
+                        <option value="">Sélectionnez une catégorie</option>
+                        <option value="Téléphones">Téléphones</option>
+                        <option value="Voitures">Voitures</option>
+                        <option value="Vêtements">Vêtements</option>
+                        <option value="Électronique">Électronique</option>
+                        <option value="Maison">Maison</option>
+                        <option value="Sport">Sport</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Prix (€)</label>
+                    <input type="number" id="productPrice" class="form-control" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" class="form-control" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="productImages">Images (plusieurs possibles)</label>
+                    <input type="file" id="productImages" class="form-control" multiple accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="productVideo">Vidéo (max 5 minutes)</label>
+                    <input type="file" id="productVideo" class="form-control" accept="video/*">
+                    <small>Format MP4 recommandé, maximum 5 minutes</small>
+                </div>
+                <div class="form-group">
+                    <label for="contactEmail">Email de contact</label>
+                    <input type="email" id="contactEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="contactPhone">Téléphone de contact</label>
+                    <input type="tel" id="contactPhone" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-success">Publier</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="productDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="productDetailsContent">
+                <!-- Les détails du produit seront affichés ici -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
